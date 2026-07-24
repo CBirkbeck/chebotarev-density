@@ -151,12 +151,12 @@ theorem abs_card_inter_sub_volume_mul_pow_le {s : Set (ι → ℝ)}
     |(Nat.card ↑(s ∩ (n : ℝ)⁻¹ • span ℤ (Set.range (Pi.basisFun ℝ ι))) : ℝ)
         - volume.real s * (n : ℝ) ^ Fintype.card ι|
       ≤ (index n '' frontier s).ncard := by
-  have hne : NeZero n := ⟨Nat.one_le_iff_ne_zero.mp hn⟩
+  have : NeZero n := ⟨Nat.one_le_iff_ne_zero.mp hn⟩
   have hvs : volume s ≠ ⊤ := hbdd.measure_lt_top.ne
-  set Inside : Set (ι → ℤ) := {ν | (box n ν : Set (ι → ℝ)) ⊆ s}
-  set Meet : Set (ι → ℤ) := {ν | ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty}
-  set Bd : Set (ι → ℤ) := index n '' frontier s
-  set Tag : Set (ι → ℤ) := {ν | tag n ν ∈ s}
+  let Inside : Set (ι → ℤ) := {ν | (box n ν : Set (ι → ℝ)) ⊆ s}
+  let Meet : Set (ι → ℤ) := {ν | ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty}
+  let Bd : Set (ι → ℤ) := index n '' frontier s
+  let Tag : Set (ι → ℤ) := {ν | tag n ν ∈ s}
   -- the three inputs, each now its own lemma
   have hcount : Nat.card ↑(s ∩ (n : ℝ)⁻¹ • span ℤ (Set.range (Pi.basisFun ℝ ι))) = Tag.ncard :=
     natCard_inter_smul_span_eq_ncard_setOf_tag_mem s
