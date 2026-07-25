@@ -88,6 +88,15 @@ lemma natCard_inter_smul_span_eq_ncard_setOf_tag_mem [Finite ι] {n : ℕ} [NeZe
   intro x hx y hy h
   exact eq_of_mem_smul_span_of_index_eq_index n hx.2 hy.2 h
 
+/-- The grid indices whose closed box meets a bounded `s` inject into `index n '' s`, hence
+form a finite set. -/
+lemma setFinite_setOf_box_meet_nonempty [Finite ι] {n : ℕ} [NeZero n] {s : Set (ι → ℝ)}
+    (hbdd : Bornology.IsBounded s) :
+    {ν : ι → ℤ | ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty}.Finite := by
+  refine (setFinite_index_image_of_isBounded n hbdd).subset ?_
+  rintro ν ⟨x, hxb, hxs⟩
+  exact ⟨x, hxs, mem_box_iff_index.mp hxb⟩
+
 variable [Fintype ι]
 
 private lemma measureReal_biUnion_box (n : ℕ) [NeZero n] (t : Finset (ι → ℤ)) :
@@ -128,11 +137,8 @@ lemma measureReal_mul_pow_le_ncard_setOf_box_meet {n : ℕ} [NeZero n] {s : Set 
       ≤ ({ν : ι → ℤ | ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty}.ncard : ℝ) := by
   have hnpow : (0 : ℝ) < (n : ℝ) ^ Fintype.card ι :=
     pow_pos (by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)) _
-  have hMeetSub : {ν : ι → ℤ | ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty} ⊆ index n '' s := by
-    rintro ν ⟨x, hxb, hxs⟩
-    exact ⟨x, hxs, mem_box_iff_index.mp hxb⟩
   have hFin : {ν : ι → ℤ | ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty}.Finite :=
-    (setFinite_index_image_of_isBounded n hbdd).subset hMeetSub
+    setFinite_setOf_box_meet_nonempty hbdd
   have hsub : s ⊆ ⋃ ν ∈ hFin.toFinset, (box n ν : Set (ι → ℝ)) := by
     intro x hxs
     refine Set.mem_iUnion₂.mpr ⟨index n x, hFin.mem_toFinset.mpr ?_, mem_box_iff_index.mpr rfl⟩
@@ -170,10 +176,7 @@ theorem abs_card_inter_sub_volume_mul_pow_le {s : Set (ι → ℝ)}
   have hInsideFin : Inside.Finite := setFinite_index n hmeas.nullMeasurableSet hvs
   have hBdFin : Bd.Finite :=
     setFinite_index_image_of_isBounded n (hbdd.closure.subset frontier_subset_closure)
-  have hMeetFin : Meet.Finite := by
-    refine (setFinite_index_image_of_isBounded n hbdd).subset ?_
-    rintro ν ⟨x, hxb, hxs⟩
-    exact ⟨x, hxs, mem_box_iff_index.mp hxb⟩
+  have hMeetFin : Meet.Finite := setFinite_setOf_box_meet_nonempty hbdd
   have hIT : Inside ⊆ Tag := fun ν hν ↦ hν (tag_mem n ν)
   have hTM : Tag ⊆ Meet := fun ν hν ↦ ⟨tag n ν, tag_mem n ν, hν⟩
   have hMIB : Meet ⊆ Inside ∪ Bd := by
