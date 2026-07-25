@@ -40,7 +40,10 @@ section Sublemmas
 
 variable {ι : Type*}
 
-private lemma index_mem_image_frontier_of_box_meet_not_subset {n : ℕ} [NeZero n]
+/-- If a closed box meets `s` but is not contained in `s`, its tag lies in the image of the
+frontier of `s` under `index n`: the box, being connected, cannot split between the interior
+and the exterior of `s` without crossing the frontier. -/
+lemma index_mem_image_frontier_of_box_meet_not_subset {n : ℕ} [NeZero n]
     {s : Set (ι → ℝ)} {ν : ι → ℤ} (hmeet : ((box n ν : Set (ι → ℝ)) ∩ s).Nonempty)
     (hnsub : ¬ (box n ν : Set (ι → ℝ)) ⊆ s) : ν ∈ index n '' frontier s := by
   have hconn : IsPreconnected (box n ν : Set (ι → ℝ)) := by
