@@ -40,7 +40,7 @@ section Sublemmas
 
 variable {ι : Type*}
 
-/-- If a closed box meets `s` but is not contained in `s`, its tag lies in the image of the
+/-- If a closed box meets `s` but is not contained in `s`, its index lies in the image of the
 frontier of `s` under `index n`: the box, being connected, cannot split between the interior
 and the exterior of `s` without crossing the frontier. -/
 lemma index_mem_image_frontier_of_box_meet_not_subset {n : ℕ} [NeZero n]
@@ -52,10 +52,8 @@ lemma index_mem_image_frontier_of_box_meet_not_subset {n : ℕ} [NeZero n]
   rw [Set.not_subset] at hnsub
   obtain ⟨xc, hxcb, hxcs⟩ := hnsub
   by_contra hcon
-  have hcon' : (box n ν : Set (ι → ℝ)) ∩ frontier s = ∅ := by
-    rw [Set.eq_empty_iff_forall_notMem]
-    rintro x ⟨hxb, hxf⟩
-    exact hcon ⟨x, hxf, mem_box_iff_index.mp hxb⟩
+  have hcon' : (box n ν : Set (ι → ℝ)) ∩ frontier s = ∅ :=
+    Set.eq_empty_iff_forall_notMem.mpr fun x ⟨hxb, hxf⟩ ↦ hcon ⟨x, hxf, mem_box_iff_index.mp hxb⟩
   have hsplit : (box n ν : Set (ι → ℝ)) ⊆ interior s ∪ (closure s)ᶜ := by
     intro x hx
     by_contra hxc
